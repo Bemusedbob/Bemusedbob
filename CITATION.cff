@@ -1,0 +1,37 @@
+YAML
+cff-version: 1.2.0
+message: "If you use the 60-Second Protein X-Ray app or the Six-Paper Convergence Synthesis Note, please cite this repository and the associated Zenodo preprints."
+title: "Bioenergetic Collapse, Cytoplasmic Viscosity & Translational Uncoupling"
+type: software
+authors:
+  - family-names: "Cote"
+    given-names: "Robert Joseph"
+    orcid: "https://orcid.org/0009-0003-2552-2198"
+    affiliation: "Wild Boar Biosciences"
+repository-code: "https://github.com/Bemusedbob/Bemusedbob"
+url: "https://bemusedbob.github.io/Bemusedbob/60_second_protein_xray.html"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-08"
+keywords:
+  - biophysics
+  - bioenergetics
+  - protein-folding
+  - neurodegeneration
+  - self-colliding-walk
+  - interactive-visualization
+references:
+  - type: article
+    title: "The Temporal Risk Protein Model"
+    authors:
+      - family-names: "Cote"
+        given-names: "Robert Joseph"
+        orcid: "https://orcid.org/0009-0003-2552-2198"
+    doi: "10.5281/zenodo.24707537"
+  - type: article
+    title: "The Dual-Code Trap"
+    authors:
+      - family-names: "Cote"
+        given-names: "Robert Joseph"
+        orcid: "https://orcid.org/0009-0003-2552-2198"
+    doi: "10.5281/zenodo.24745297"
