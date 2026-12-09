@@ -30,7 +30,7 @@ Companion repository for **Wild Boar Biosciences**, hosting the interactive **60
 
 No installation or build step is required:
 
-1. Download [`60_second_protein_xray.html`](./60_second_protein_xray.html).
+1. Download [`index.html`](./index.html).
 2. Double-click the file to open it in any modern web browser.
 
 ## Citation & Licensing
