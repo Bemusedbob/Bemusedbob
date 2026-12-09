@@ -8,10 +8,10 @@
 [[https://img.shields.io/badge/Code-MIT-green?style=for-the-badge]](./LICENSE)
 [[https://img.shields.io/badge/Research_Note-CC_BY_4.0-lightgrey?style=for-the-badge]](https://creativecommons.org/licenses/by/4.0/)
 
-Companion repository for **Wild Boar Biosciences**, hosting the interactive **60-Second Protein X-Ray** explorer and the **Six-Paper Convergence Synthesis Note** linking late-2026 experimental findings with the *Temporal Risk Protein* and *Dual-Code Trap* frameworks.
+Companion repository for **Wild Boar Biosciences**, hosting the interactive **SCW & aPIP** explorer and the **Six-Paper Convergence Synthesis Note** linking late-2026 experimental findings with the *Temporal Risk Protein* and *Dual-Code Trap* frameworks.
 
 <!-- Optional: once you upload a screenshot named preview.png to this repo, uncomment the line below -->
-<!-- [[./preview.png]](https://bemusedbob.github.io/Bemusedbob/60_second_protein_xray.html) -->
+<!-- [[./preview.png]](https://bemusedbob.github.io/Bemusedbob/index.html) -->
 
 ## Interactive Tool
 
