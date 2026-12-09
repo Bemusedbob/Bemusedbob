@@ -15,7 +15,7 @@ Companion repository for **Wild Boar Biosciences**, hosting the interactive **60
 
 ## Interactive Tool
 
-- **[Launch the 60-Second Protein X-Ray (Live Web App)](https://bemusedbob.github.io/Bemusedbob/60_second_protein_xray.html)** — Browser-based Self-Colliding Walk (SCW) and approximate Protein Interaction Potential (aPIP) explorer (`60_second_protein_xray.html`).
+- **[Launch the SCW & aPIP(Live Web App)]([https://bemusedbob.github.io/Bemusedbob/index.html])** — Browser-based Self-Colliding Walk (SCW) and approximate Protein Interaction Potential (aPIP) explorer (`60_second_protein_xray.html`).
   - **Zero setup:** Runs directly in any modern browser with no installation or account required.
   - **What to explore:** Inspect electrostatic charge architecture, compare conformational behavior across regimes, and visualize how bioenergetic decline shifts protein interaction dynamics.
 
