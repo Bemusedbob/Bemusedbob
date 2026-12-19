@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wild Boar Biosciences — Meet the Family | SCW & aPIP Explorer</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-alt: #f0ede5;
+      --ink: #1b2430;
+      --ink-muted: #526071;
+      --border: #dcd6c8;
+      --navy: #16324f;
+      --navy-dark: #0e2236;
+      --teal: #1d7874;
+      --amber: #c97b18;
+      --crimson: #b83b3b;
+      --violet: #5e4b8b;
+      --radius: 12px;
+      --shadow: 0 4px 18px rgba(22, 50, 79, 0.07);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #1d4e68 100%);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 2.25rem 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #9dd6d2;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin: 0 0 1.4rem;
+      max-width: 68ch;
+      color: #d8e4ee;
+      font-size: 1.02rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: #e09f3e;
+      color: #141c24;
+    }
+    .btn-primary:hover { background: #ebb158; text-decoration: none; }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.2); text-decoration: none; }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--navy);
+      border-color: var(--border);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.84rem;
+    }
+    .btn-outline:hover { background: var(--surface-alt); }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.35rem;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: var(--navy);
+    }
+
+    .section-sub {
+      margin: 0.2rem 0 0;
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Scope & Limitations */
+    .scope-box {
+      background: #fdf8ee;
+      border-left: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 0.95rem 1.15rem;
+      font-size: 0.9rem;
+      color: #3d3120;
+      margin-bottom: 1.35rem;
+    }
+
+    .scope-box strong { color: #241b0e; }
+
+    /* 3-Panel SVG Abstract */
+    .svg-wrap {
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fbfaf7;
+      padding: 0.5rem;
+    }
+
+    .svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-width: 680px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Ribosome Section */
+    .stat-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .stat-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .stat-pill .pct {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .stat-pill .label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+    }
+
+    .stat-pill .note {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .bar-track {
+      height: 6px;
+      background: #e1dcd0;
+      border-radius: 99px;
+      margin-top: 0.5rem;
+      overflow: hidden;
+    }
+
+    .bar-fill { height: 100%; border-radius: 99px; }
+
+    /* Ribosome Ticker */
+    .ticker-stage {
+      background: #132232;
+      color: #f1f5f9;
+      border-radius: 10px;
+      padding: 1.15rem;
+      margin-top: 0.75rem;
+    }
+
+    .ticker-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .codon-track {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .codon-chip {
+      font-family: var(--mono);
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.92rem;
+      transition: all 0.2s ease;
+    }
+
+    .codon-chip.active {
+      background: #e09f3e;
+      color: #111827;
+      font-weight: 800;
+      border-color: #f6c978;
+      transform: scale(1.06);
+    }
+
+    .codon-chip.done {
+      background: rgba(29, 120, 116, 0.35);
+      border-color: #4eb8b2;
+    }
+
+    .peptide-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.65rem 0.85rem;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+    }
+
+    .aa-bead {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .ticker-readout {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      min-height: 2.6em;
+    }
+
+    details.curiosity {
+      margin-top: 1rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    details.curiosity summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* 4 Amino Acid Family Cards */
+    .family-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 1rem;
+    }
+
+    .family-card {
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--navy);
+      border-radius: 10px;
+      padding: 1rem 1.05rem;
+      background: #fcfbf8;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .family-card.tags { border-top-color: var(--crimson); }
+    .family-card.hydro { border-top-color: var(--amber); }
+    .family-card.spec { border-top-color: var(--teal); }
+    .family-card.shadow { border-top-color: var(--violet); }
+
+    .family-card h3 {
+      margin: 0 0 0.25rem;
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
+
+    .residue-codes {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .family-card p {
+      font-size: 0.87rem;
+      margin: 0 0 0.75rem;
+    }
+
+    .gauge-strip {
+      display: flex;
+      border-radius: 6px;
+      overflow: hidden;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+      margin: 0.5rem 0 0.75rem;
+    }
+
+    .gauge-strip div { padding: 0.3rem 0.2rem; flex: 1; }
+
+    .mini-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .mini-badge {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.22rem 0.48rem;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .mini-badge:hover, .mini-badge.selected {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .spec-detail {
+      font-size: 0.82rem;
+      background: #eef5f5;
+      border-radius: 6px;
+      padding: 0.5rem 0.65rem;
+      color: #16324f;
+      min-height: 3.4em;
+    }
+
+    /* SCW on English Widget */
+    .scw-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .tab-btn {
+      padding: 0.48rem 0.9rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .english-box {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.75;
+      background: #f9f8f4;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1rem;
+      word-break: break-word;
+    }
+
+    .hit-vowel {
+      background: #fde68a;
+      color: #78350f;
+      font-weight: 800;
+      border-radius: 3px;
+      padding: 0 1px;
+    }
+
+    .hit-space {
+      background: #bae6fd;
+      color: #0369a1;
+      border-radius: 3px;
+      padding: 0 2px;
+      font-weight: 700;
+    }
+
+    .metrics-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .metric-chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.83rem;
+    }
+
+    .metric-chip strong { color: var(--navy); }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(54px, 1fr));
+      gap: 0.5rem;
+      align-items: end;
+      height: 185px;
+      padding: 0.75rem 0.5rem 0.25rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fcfbf9;
+    }
+
+    .chart-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bars-pair {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 130px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .bar-actual, .bar-expected {
+      width: 16px;
+      border-radius: 4px 4px 0 0;
+      transition: height 0.25s ease;
+      position: relative;
+    }
+
+    .bar-actual { background: var(--teal); }
+    .bar-expected { background: #cbd5e1; }
+
+    .bar-val {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .step-lbl {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 0.3rem;
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.82rem;
+      margin-top: 0.6rem;
+      color: var(--ink-muted);
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      vertical-align: -2px;
+      margin-right: 0.35rem;
+    }
+
+    textarea.custom-seq {
+      width: 100%;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      padding: 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+      resize: vertical;
+    }
+
+    /* Reflection & Footer */
+    details.reflection {
+      background: #f2f5f8;
+      border: 1px solid #cfdbe6;
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    details.reflection summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.96rem;
+    }
+
+    details.reflection p {
+      margin: 0.75rem 0 0;
+      font-size: 0.92rem;
+      color: #273748;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-eyebrow">Wild Boar Biosciences • HCAS Protein Biophysics</div>
+      <h1>Meet the Family Behind the SCW & aPIP Explorer</h1>
+      <p>
+        Before diving into protein charge maps and Self-Colliding Walks, take a 90-second tour of the
+        ribosome factory floor and the 20+ amino acid characters that string together to make the proteins that are you.
+      </p>
+      <div class="cta-row">
+        <!-- Update href below to point to your live SCW & aPIP app file (e.g., ./explorer.html or #app) -->
+        <a class="btn btn-primary" href="./explorer.html">Launch SCW & aPIP Explorer →</a>
+        <a class="btn btn-secondary" href="#ribosome">1. Meet the Ribosome</a>
+        <a class="btn btn-secondary" href="#amino-acids">2. Meet the Amino Acids</a>
+        <a class="btn btn-secondary" href="#scw-english">3. Try the English Walk</a>
+      </div>
+    </header>
+
+    <!-- SCOPE & LIMITATIONS -->
+    <div class="scope-box">
+      <strong>Scope & Limitations:</strong> The Self-Colliding Walk (SCW) and approximate Protein Interaction Potential (aPIP)
+      are fast, single-sequence qualitative heuristics designed to reveal local amino acid spacing rules and approximate exterior
+      charge density (per 2,000 Å²). They complement—rather than replace—3D structural modeling, electrostatics solvers,
+      or experimental binding assays, and do not predict long-range tertiary folds or binding partners <em>de novo</em>.
+    </div>
+
+    <!-- 3-PANEL INLINE SVG VISUAL ABSTRACT -->
+    <section class="card" aria-labelledby="svg-title">
+      <div class="section-header">
+        <div>
+          <h2 id="svg-title">At a Glance: From Ribosome to Biophysical Fingerprint</h2>
+          <p class="section-sub">Three-panel visual abstract connecting cellular assembly to the HCAS 7 Cs.</p>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button class="btn btn-outline" id="toggleSvgBtn" type="button">Hide Visual Card</button>
+          <button class="btn btn-outline" id="downloadSvgBtn" type="button">Download SVG Card</button>
+        </div>
+      </div>
+
+      <div class="svg-wrap" id="svgContainer">
+        <svg id="wbbVisualAbstract" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" role="img" aria-label="Three-panel summary: The Ribosome Factory Floor, The Amino Acid Cast, and the SCW and aPIP Instrument">
+          <rect width="960" height="250" rx="12" fill="#fbfaf7" />
+
+          <!-- Panel 1: Mechanism / Factory Floor -->
+          <rect x="16" y="16" width="296" height="218" rx="10" fill="#ffffff" stroke="#dcd6c8" stroke-width="1.5" />
+          <rect x="16" y="16" width="296" height="34" rx="10" fill="#16324f" />
+          <rect x="16" y="38" width="296" height="12" fill="#16324f" />
+          <text x="30" y="38" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">1. THE FACTORY FLOOR (RIBOSOME)</text>
+
+          <!-- Ribosome schematic -->
+          <ellipse cx="164" cy="112" rx="68" ry="26" fill="#d9eceb" stroke="#1d7874" stroke-width="2" />
+          <ellipse cx="164" cy="144" rx="52" ry="18" fill="#eaf4f4" stroke="#1d7874" stroke-width="2" />
+          <line x1="42" y1="130" x2="286" y2="130" stroke="#c97b18" stroke-width="4" stroke-dasharray="10 4" />
+          <circle cx="152" cy="86" r="8" fill="#b83b3b" />
+          <circle cx="170" cy="76" r="8" fill="#c97b18" />
+          <circle cx="190" cy="74" r="8" fill="#1d7874" />
+          <text x="48" y="122" fill="#7c4a0d" font-family="monospace" font-size="11" font-weight="700">AUG</text>
+          <text x="248" y="122" fill="#7c4a0d" font-family="monospace" font-size="11" font-weight="700">UAA</text>
+          <text x="164" y="182" text-anchor="middle" fill="#1b2430" font-family="system-ui, sans-serif" font-size="12" font-weight="700">40% of bacterial dry weight</text>
+          <text x="164" y="200" text-anchor="middle" fill="#526071" font-family="system-ui, sans-serif" font-size="11">4% DNA → 25% RNA → 50% Proteins</text>
+          <text x="164" y="217" text-anchor="middle" fill="#526071" font-family="system-ui, sans-serif" font-size="11">Self-assembling RNA + protein machine</text>
+
+          <!-- Panel 2: Quantitative Fingerprint -->
+          <rect x="332" y="16" width="296" height="218" rx="10" fill="#ffffff" stroke="#dcd6c8" stroke-width="1.5" />
+          <rect x="332" y="16" width="296" height="34" rx="10" fill="#1d7874" />
+          <rect x="332" y="38" width="296" height="12" fill="#1d7874" />
+          <text x="346" y="38" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">2. QUANTITATIVE FINGERPRINT</text>
+
+          <rect x="350" y="66" width="260" height="36" rx="6" fill="#fdf2f2" stroke="#e6b8b8" />
+          <text x="362" y="82" fill="#8f2424" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700">Tags (Charge): ED (−) & RK (+)</text>
+          <text x="362" y="96" fill="#526071" font-family="system-ui, sans-serif" font-size="10.5">aPIP / 2,000 Å² • ~25% limited bristling</text>
+
+          <rect x="350" y="110" width="260" height="36" rx="6" fill="#fdf7ec" stroke="#e6cfa3" />
+          <text x="362" y="126" fill="#8a520c" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700">Core (Hydrophobic): VFILM ("NUNs")</text>
+          <text x="362" y="140" fill="#526071" font-family="system-ui, sans-serif" font-size="10.5"><15% IUP • 15–32% Globular • >32% Membr.</text>
+
+          <rect x="350" y="154" width="260" height="36" rx="6" fill="#eef6f6" stroke="#b9d8d6" />
+          <text x="362" y="170" fill="#155754" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700">Specialists: G • W • H • Y • P • C</text>
+          <text x="362" y="184" fill="#526071" font-family="system-ui, sans-serif" font-size="10.5">G (9 ATP, 3-step) vs W (74 ATP) • C (S–S)</text>
+
+          <text x="480" y="214" text-anchor="middle" fill="#526071" font-family="system-ui, sans-serif" font-size="11">Calmodulin (−10, +3.6) vs Histone 3 (−3, +8.6)</text>
+
+          <!-- Panel 3: Systems Punchline -->
+          <rect x="648" y="16" width="296" height="218" rx="10" fill="#ffffff" stroke="#dcd6c8" stroke-width="1.5" />
+          <rect x="648" y="16" width="296" height="34" rx="10" fill="#5e4b8b" />
+          <rect x="648" y="38" width="296" height="12" fill="#5e4b8b" />
+          <text x="662" y="38" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">3. THE HCAS SYSTEMS PUNCHLINE</text>
+
+          <text x="666" y="80" fill="#1b2430" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">Non-random spacing = function.</text>
+          <text x="666" y="102" fill="#526071" font-family="system-ui, sans-serif" font-size="11.5">• Tags (Charge) guide reciprocal partners</text>
+          <text x="666" y="122" fill="#526071" font-family="system-ui, sans-serif" font-size="11.5">• Building Blocks (VFILM) set structure</text>
+          <text x="666" y="142" fill="#526071" font-family="system-ui, sans-serif" font-size="11.5">• SCW flags rules without needing a</text>
+          <text x="676" y="158" fill="#526071" font-family="system-ui, sans-serif" font-size="11.5">crystal structure or English dictionary</text>
+
+          <rect x="666" y="176" width="260" height="40" rx="6" fill="#f3f0f9" stroke="#d5cce8" />
+          <text x="796" y="194" text-anchor="middle" fill="#3f2f66" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Wild Boar Biosciences • HCAS 7 Cs</text>
+          <text x="796" y="209" text-anchor="middle" fill="#5e4b8b" font-family="monospace" font-size="10">DOI: 10.5281/zenodo.24745297</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 1. MEET THE RIBOSOME -->
+    <section class="card" id="ribosome">
+      <div class="section-header">
+        <div>
+          <h2>1. Meet the Ribosome — The Factory Floor Where Amino Acids Are Tied Together</h2>
+          <p class="section-sub">
+            The cell's tireless sweatshop: three pieces of catalytic RNA wrapped in 50+ positively charged helper proteins that self-assemble in a pot.
+          </p>
+        </div>
+      </div>
+
+      <div class="stat-bars">
+        <div class="stat-pill">
+          <div class="pct">4%</div>
+          <div class="label">DNA — The Blueprint</div>
+          <div class="note">Sends instructions out</div>
+          <div class="bar-track"><div class="bar-fill" style="width:8%; background:#5e4b8b;"></div></div>
+        </div>
+        <div class="stat-pill">
+          <div class="pct">25%</div>
+          <div class="label">RNA — The Memo</div>
+          <div class="note">Carries codons to the floor</div>
+          <div class="bar-track"><div class="bar-fill" style="width:50%; background:#c97b18;"></div></div>
+        </div>
+        <div class="stat-pill">
+          <div class="pct">40%</div>
+          <div class="label">Ribosomes — The Floor</div>
+          <div class="note">Bacterial dry-weight share</div>
+          <div class="bar-track"><div class="bar-fill" style="width:80%; background:#1d7874;"></div></div>
+        </div>
+        <div class="stat-pill">
+          <div class="pct">50%</div>
+          <div class="label">Proteins — The Workforce</div>
+          <div class="note">Built one peptide bond at a time</div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%; background:#16324f;"></div></div>
+        </div>
+      </div>
+
+      <div class="ticker-stage" aria-live="polite">
+        <div class="ticker-controls">
+          <strong style="margin-right:auto; font-size:0.95rem;">Interactive mRNA Ticker</strong>
+          <button class="btn btn-primary" id="stepRibosomeBtn" type="button" style="padding:0.45rem 0.9rem; font-size:0.84rem;">Step Codon →</button>
+          <button class="btn btn-secondary" id="playRibosomeBtn" type="button" style="padding:0.45rem 0.9rem; font-size:0.84rem;">Auto-Play</button>
+          <button class="btn btn-secondary" id="resetRibosomeBtn" type="button" style="padding:0.45rem 0.9rem; font-size:0.84rem;">Reset</button>
+        </div>
+
+        <div class="codon-track" id="codonTrack"></div>
+        <div class="peptide-chain" id="peptideChain">
+          <span style="color:#94a3b8; font-size:0.84rem;">Press <strong>Step Codon</strong> to feed the mRNA tape through the ribosome…</span>
+        </div>
+        <div class="ticker-readout" id="tickerReadout">
+          Since LUCA, the factory rules have stayed remarkably constant: read three RNA bases, grab the matching amino acid, tie it on, and stop when told.
+        </div>
+      </div>
+
+      <details class="curiosity">
+        <summary>What happens when the factory memo gets jumbled? (Meet the Antarctic Icefish)</summary>
+        <p style="margin:0.55rem 0 0;">
+          The snow "white crocodile" icefish of Antarctica is unique among vertebrates because it makes no red blood cells—its hemoglobin instructions
+          were jumbled long ago. Because frigid Antarctic water holds far more dissolved oxygen than warm water, the icefish adapted other traits
+          to absorb oxygen directly and survive. That bargain only works in icy water, which makes the icefish a natural skeptic of anyone leaving the planetary stove on.
+        </p>
+      </details>
+    </section>
+
+    <!-- 2. MEET THE AMINO ACIDS -->
+    <section class="card" id="amino-acids">
+      <div class="section-header">
+        <div>
+          <h2>2. Meet the Amino Acids That String Together To Make The Proteins That Are You</h2>
+          <p class="section-sub">
+            Instead of memorizing 20 chemical diagrams at once, SCW & aPIP group the cast into four biophysical families.
+          </p>
+        </div>
+      </div>
+
+      <div class="family-grid">
+        <!-- Card 1: Tags -->
+        <article class="family-card tags">
+          <div>
+            <h3>The Tags (Charge)</h3>
+            <div class="residue-codes">ED (−) • RK (+)</div>
+            <p>
+              Water-loving exterior residues that govern <strong>aPIP</strong> (average charge per 2,000 Å²).
+              Biology enforces <em>"limited bristling"</em>—rarely exceeding ~25% negative or positive residues unless counterbalancing a heavily charged partner.
+            </p>
+            <p style="font-size:0.82rem; color:var(--ink-muted); margin-bottom:0.4rem;">
+              <strong>Calmodulin:</strong> (−10, +3.6) grabs Ca²+ via EF-hands.<br/>
+              <strong>Histone 3:</strong> (−3, +8.6) & <strong>Histone 4:</strong> (−2.4, +8.8) hug acidic DNA.
+            </p>
+          </div>
+          <details style="font-size:0.8rem; color:var(--ink-muted);">
+            <summary style="cursor:pointer; font-weight:600; color:var(--crimson);">Why cells guard calcium in the ER</summary>
+            <p style="margin:0.35rem 0 0;">
+              Roughly 99% of body calcium stays locked in bone and teeth. Inside the cell, runaway calcium disrupts ATP production, so the
+              endoplasmic reticulum (ER) acts as a monitored holding tank; ER stress triggers misfolding and scrambles charge tags.
+            </p>
+          </details>
+        </article>
+
+        <!-- Card 2: Hydrophobic -->
+        <article class="family-card hydro">
+          <div>
+            <h3>The Building Blocks</h3>
+            <div class="residue-codes">VFILM ("The NUNs" • NUN codons)</div>
+            <p>
+              The five most water-fearing residues define internal protein structure. Spacing at <strong>2–3 steps</strong> favors alpha helices;
+              spacing at <strong>1 step</strong> favors beta sheets.
+            </p>
+            <div class="gauge-strip" aria-label="VFILM percentage structural regimes">
+              <div style="background:#7c8b99;"><15% IUP</div>
+              <div style="background:#1d7874;">15–32% Globular</div>
+              <div style="background:#c97b18;">>32% Membrane</div>
+            </div>
+            <p style="font-size:0.82rem; color:var(--ink-muted); margin-bottom:0;">
+              <strong>Example:</strong> Alzheimer's APP transmembrane span (aa 702–723) hits <strong>72.7% VFILM</strong> with zero ED/RK charge.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 3: Specialists -->
+        <article class="family-card spec">
+          <div>
+            <h3>The Specialists</h3>
+            <div class="residue-codes">G • W • H • Y • P • C</div>
+            <p style="margin-bottom:0.5rem;">
+              Six uniquely gifted residues tracked individually via proximity event signatures. Click a badge:
+            </p>
+            <div class="mini-badges" id="specBadges">
+              <button class="mini-badge selected" data-spec="G" type="button">G (Gly)</button>
+              <button class="mini-badge" data-spec="W" type="button">W (Trp)</button>
+              <button class="mini-badge" data-spec="H" type="button">H (His)</button>
+              <button class="mini-badge" data-spec="Y" type="button">Y (Tyr)</button>
+              <button class="mini-badge" data-spec="P" type="button">P (Pro)</button>
+              <button class="mini-badge" data-spec="C" type="button">C (Cys)</button>
+            </div>
+            <div class="spec-detail" id="specDetail"></div>
+          </div>
+        </article>
+
+        <!-- Card 4: Shadows -->
+        <article class="family-card shadow">
+          <div>
+            <h3>In the Shadows</h3>
+            <div class="residue-codes">S • T • A • N • Q (+ 21st: U)</div>
+            <p style="font-size:0.84rem; margin-bottom:0.45rem;">
+              <strong>Q (Glutamine):</strong> Uncharged sister to E; poly-Q repeats drive 9 neurological disorders (e.g., Huntington's).<br/>
+              <strong>N, S, T:</strong> Dynamic tag-changers via N-/O-glycosylation and kinase/phosphatase switches.<br/>
+              <strong>A (Alanine):</strong> The family wallflower—until repeats shift body plans (Ubx).<br/>
+              <strong>U (Selenocysteine):</strong> Rare 21st residue exploiting trace selenium.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. SCW ON ENGLISH WIDGET -->
+    <section class="card" id="scw-english">
+      <div class="section-header">
+        <div>
+          <h2>3. The 15-Second "Aha!": Taking a Self-Colliding Walk on English</h2>
+          <p class="section-sub">
+            You do not need to speak English to spot non-random spacing rules in a 375-character string—the same logic SCW uses on proteins.
+          </p>
+        </div>
+      </div>
+
+      <div class="scw-controls">
+        <button class="tab-btn active" id="modeVowels" type="button">Walk Vowels (AEIOU)</button>
+        <button class="tab-btn" id="modeSpaces" type="button">Walk Blank Spaces</button>
+        <button class="btn btn-outline" id="toggleEditSeq" type="button" style="margin-left:auto;">Test Your Own Text</button>
+      </div>
+
+      <div id="customSeqWrap" class="hidden">
+        <textarea class="custom-seq" id="customSeqInput" rows="3" aria-label="Custom text for Self-Colliding Walk"></textarea>
+        <div style="display:flex; gap:0.5rem; margin-bottom:0.75rem;">
+          <button class="btn btn-outline" id="resetDefaultText" type="button">Restore Meet-the-Family Passage</button>
+        </div>
+      </div>
+
+      <div class="english-box" id="highlightedPassage"></div>
+
+      <div class="metrics-row" id="scwMetrics"></div>
+
+      <div class="chart-grid" id="scwChart" aria-label="Actual versus expected step frequency chart"></div>
+      <div class="chart-legend">
+        <span><span class="swatch" style="background:var(--teal);"></span>Actual step count</span>
+        <span><span class="swatch" style="background:#cbd5e1;"></span>Expected (geometric random null)</span>
+      </div>
+    </section>
+
+    <!-- COLLAPSIBLE HCUBED DEEP-TIME REFLECTION -->
+    <details class="reflection">
+      <summary>Optional: Hcubed Deep-Time Reflection (Click to expand)</summary>
+      <p>
+        Pause for a moment over the sheer audacity of a ribosome. Nearly four billion years ago, before eyes, bones, or calendars existed,
+        a huddle of negatively charged RNA and positively charged helper proteins worked out a durable grammar for turning linear strings
+        into living machinery. Every collagen triple helix holding your frame together, every calcium-sensing loop firing in a neuron,
+        and every membrane gate guarding your cellular water is still obeying those same quiet spacing rules. Science rarely hands biology
+        the tidy universal equations of physics—but instruments like the Self-Colliding Walk let us listen closely to the constraints life
+        actually plays by. Understanding those constraints is not just an academic exercise in deep time; it is how we keep our bearings
+        and honor Mark Vonnegut's Commandment Zero: <em>we are here to help each other get through this thing, whatever it is.</em>
+      </p>
+    </details>
+
+    <!-- WBB CANONICAL FOOTER -->
+    <footer>
+      <div>
+        <strong>Wild Boar Biosciences</strong> • Cote, Eggink, & Hoober •
+        ORCID: <a href="https://orcid.org/0009-0003-2552-2198" target="_blank" rel="noopener">0009-0003-2552-2198</a>
+      </div>
+      <div>
+        Paper 2 DOI: <a href="https://doi.org/10.5281/zenodo.24745297" target="_blank" rel="noopener">10.5281/zenodo.24745297</a> •
+        Paper 3 DOI: <a href="https://doi.org/10.5281/zenodo.24707537" target="_blank" rel="noopener">10.5281/zenodo.24707537</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      /* ---------------- 1. SVG Toggle & Download ---------------- */
+      const toggleSvgBtn = document.getElementById("toggleSvgBtn");
+      const downloadSvgBtn = document.getElementById("downloadSvgBtn");
+      const svgContainer = document.getElementById("svgContainer");
+      const svgEl = document.getElementById("wbbVisualAbstract");
+
+      toggleSvgBtn.addEventListener("click", () => {
+        const isHidden = svgContainer.classList.toggle("hidden");
+        toggleSvgBtn.textContent = isHidden ? "Show Visual Card" : "Hide Visual Card";
+      });
+
+      downloadSvgBtn.addEventListener("click", () => {
+        const serializer = new XMLSerializer();
+        const source = serializer.serializeToString(svgEl);
+        const blob = new Blob([source], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "WBB-Meet-the-Family-Visual-Abstract.svg";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      /* ---------------- 2. Interactive Ribosome Ticker ---------------- */
+      const codons = [
+        { code: "AUG", aa: "M", name: "Methionine", color: "#c97b18", note: "START HERE: Single triplet AUG recruits sulfur-containing Methionine (one of the VFILM NUNs)." },
+        { code: "GGU", aa: "G", name: "Glycine", color: "#1d7874", note: "GGX => 'Get the little guy.' Glycine costs only 9 ATP—biology's bargain-bin flexibility specialist." },
+        { code: "GAA", aa: "E", name: "Glutamate (−)", color: "#b83b3b", note: "Adds a negatively charged exterior tag (ED group), nudging the protein's negative aPIP." },
+        { code: "AAG", aa: "K", name: "Lysine (+)", color: "#2563eb", note: "Adds a positively charged tag (RK group), balancing electrostatics for partner recognition." },
+        { code: "UUG", aa: "L", name: "Leucine", color: "#c97b18", note: "NUN codon => hydrophobic VFILM building block that helps drive folding away from water." },
+        { code: "UGG", aa: "W", name: "Tryptophan", color: "#5e4b8b", note: "UGG => 'Get the big guy.' At 74 ATP, Tryptophan waves a bright 'look at me' functional flag." },
+        { code: "UAA", aa: "STOP", name: "Release", color: "#475569", note: "UAA / UAG / UGA => STOP already! The finished peptide releases from the factory floor." }
+      ];
+
+      let riboIndex = -1;
+      let playTimer = null;
+
+      const codonTrack = document.getElementById("codonTrack");
+      const peptideChain = document.getElementById("peptideChain");
+      const tickerReadout = document.getElementById("tickerReadout");
+      const stepBtn = document.getElementById("stepRibosomeBtn");
+      const playBtn = document.getElementById("playRibosomeBtn");
+      const resetBtn = document.getElementById("resetRibosomeBtn");
+
+      function renderRibosome() {
+        codonTrack.innerHTML = codons.map((c, idx) => {
+          let cls = "codon-chip";
+          if (idx === riboIndex) cls += " active";
+          else if (idx < riboIndex) cls += " done";
+          return `<span class="${cls}">${c.code}</span>`;
+        }).join("");
+
+        if (riboIndex < 0) {
+          peptideChain.innerHTML = `<span style="color:#94a3b8; font-size:0.84rem;">Press <strong>Step Codon</strong> to feed the mRNA tape through the ribosome…</span>`;
+          tickerReadout.textContent = "Since LUCA, the factory rules have stayed remarkably constant: read three RNA bases, grab the matching amino acid, tie it on, and stop when told.";
+          return;
+        }
+
+        const built = codons.slice(0, riboIndex + 1).filter(c => c.aa !== "STOP");
+        peptideChain.innerHTML = built.map(c =>
+          `<span class="aa-bead" style="background:${c.color};">${c.aa} · ${c.name}</span>`
+        ).join('<span style="color:#64748b;">—</span>');
+
+        if (codons[riboIndex].aa === "STOP") {
+          peptideChain.innerHTML += `<span class="aa-bead" style="background:#334155; border:1px solid #94a3b8;">[Released Protein]</span>`;
+        }
+        tickerReadout.textContent = codons[riboIndex].note;
+      }
+
+      function stepRibosome() {
+        if (riboIndex < codons.length - 1) {
+          riboIndex++;
+          renderRibosome();
+        } else {
+          stopAutoPlay();
+        }
+      }
+
+      function stopAutoPlay() {
+        if (playTimer) {
+          clearInterval(playTimer);
+          playTimer = null;
+          playBtn.textContent = "Auto-Play";
+        }
+      }
+
+      stepBtn.addEventListener("click", () => {
+        stopAutoPlay();
+        if (riboIndex >= codons.length - 1) riboIndex = -1;
+        stepRibosome();
+      });
+
+      playBtn.addEventListener("click", () => {
+        if (playTimer) {
+          stopAutoPlay();
+          return;
+        }
+        if (riboIndex >= codons.length - 1) riboIndex = -1;
+        playBtn.textContent = "Pause";
+        stepRibosome();
+        playTimer = setInterval(() => {
+          if (riboIndex >= codons.length - 1) {
+            stopAutoPlay();
+          } else {
+            stepRibosome();
+          }
+        }, 1250);
+      });
+
+      resetBtn.addEventListener("click", () => {
+        stopAutoPlay();
+        riboIndex = -1;
+        renderRibosome();
+      });
+
+      renderRibosome();
+
+      /* ---------------- 3. Specialists Interactive Badges ---------------- */
+      const specNotes = {
+        G: "Glycine (G): Smallest & cheapest (9 ATP). Repeats every 3 steps in Collagen IV triple helices (380 actual vs ~86 expected) and every 2 steps in silk fibroin.",
+        W: "Tryptophan (W): Largest & costliest (74 ATP). Rare enough that its presence acts like a 'look at me' structural or binding flag.",
+        H: "Histidine (H): Active-site regular and metal coordinator. Slight pH shifts flip its charge, making it a prime cellular environment sensor.",
+        Y: "Tyrosine (Y): Target for kinases that attach a negative phosphate tag, flipping nonlinear signaling switches in multicellular life.",
+        P: "Proline (P): The kinky direction-changer. Its ring locks neighboring geometry in place to force turns and structural kinks.",
+        C: "Cysteine (C): Forms oxidizing S–S covalent bridges ('knots') that sense redox state—dramatically expanding fold diversity after the Great Oxidation Event."
+      };
+
+      const specDetail = document.getElementById("specDetail");
+      const specButtons = document.querySelectorAll("#specBadges .mini-badge");
+      specDetail.textContent = specNotes.G;
+
+      specButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          specButtons.forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          specDetail.textContent = specNotes[btn.dataset.spec];
+        });
+      });
+
+      /* ---------------- 4. SCW on English Widget ---------------- */
+      const DEFAULT_PASSAGE =
+        "THIS SENTENCE AND THE NEXT TWO ARE CAPITALIZED FOR A REASON. IT IS TO SHOW THAT THE ARRANGEMENT OF DISCRETE CHARACTERS, IN A SEQUENCE, INTENDED TO PERFORM A FUNCTION, MAY POSSESS CERTAIN NONRANDOM FEATURES. AWARENESS OF SUCH FEATURES COULD PROVIDE A BETTER UNDERSTANDING OF IMPOSED STRUCTURAL CONSTRAINTS OR UNDERLYING RULES THAT ENABLE THE INTENDED FUNCTION TO BE PERFORMED.";
+
+      let currentText = DEFAULT_PASSAGE;
+      let scwMode = "vowels"; // "vowels" | "spaces"
+
+      const modeVowelsBtn = document.getElementById("modeVowels");
+      const modeSpacesBtn = document.getElementById("modeSpaces");
+      const toggleEditSeq = document.getElementById("toggleEditSeq");
+      const customSeqWrap = document.getElementById("customSeqWrap");
+      const customSeqInput = document.getElementById("customSeqInput");
+      const resetDefaultText = document.getElementById("resetDefaultText");
+      const highlightedPassage = document.getElementById("highlightedPassage");
+      const scwMetrics = document.getElementById("scwMetrics");
+      const scwChart = document.getElementById("scwChart");
+
+      customSeqInput.value = DEFAULT_PASSAGE;
+
+      function isTarget(ch) {
+        if (scwMode === "vowels") return /[AEIOU]/i.test(ch);
+        return ch === " ";
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">");
+      }
+
+      function renderSCW() {
+        const text = currentText;
+        const L = text.length;
+        const positions = [];
+        let html = "";
+
+        for (let i = 0; i < L; i++) {
+          const ch = text[i];
+          if (isTarget(ch)) {
+            positions.push(i);
+            if (scwMode === "vowels") {
+              html += `<span class="hit-vowel">${escapeHtml(ch)}</span>`;
+            } else {
+              html += `<span class="hit-space">·</span> `;
+            }
+          } else {
+            html += escapeHtml(ch);
+          }
+        }
+        highlightedPassage.innerHTML = html;
+
+        const hits = positions.length;
+        const intervals = [];
+        let maxGap = 0;
+        for (let i = 1; i < positions.length; i++) {
+          const step = positions[i] - positions[i - 1];
+          intervals.push(step);
+          if (step > maxGap) maxGap = step;
+        }
+
+        const maxBin = scwMode === "vowels" ? 8 : 13;
+        const actualCounts = {};
+        for (let k = 1; k <= maxBin; k++) actualCounts[k] = 0;
+        intervals.forEach(s => { if (s <= maxBin) actualCounts[s]++; });
+
+        const p = L > 0 ? hits / L : 0;
+        const nPairs = Math.max(0, hits - 1);
+        const expectedCounts = {};
+        let peakStep = 1;
+        let peakVal = -1;
+        let maxBarVal = 1;
+
+        for (let k = 1; k <= maxBin; k++) {
+          const exp = nPairs * p * Math.pow(1 - p, k - 1);
+          expectedCounts[k] = exp;
+          if (actualCounts[k] > peakVal) {
+            peakVal = actualCounts[k];
+            peakStep = k;
+          }
+          if (actualCounts[k] > maxBarVal) maxBarVal = actualCounts[k];
+          if (exp > maxBarVal) maxBarVal = exp;
+        }
+
+        scwMetrics.innerHTML = `
+          <div class="metric-chip">Length: <strong>${L}</strong> chars</div>
+          <div class="metric-chip">${scwMode === "vowels" ? "Vowels (AEIOU)" : "Blank Spaces"}: <strong>${hits}</strong> (${L ? ((hits / L) * 100).toFixed(1) : 0}%)</div>
+          <div class="metric-chip">Peak Step: <strong>${peakStep}</strong> (${peakVal} events)</div>
+          <div class="metric-chip">Longest Step: <strong>${maxGap}</strong></div>
+        `;
+
+        let chartHtml = "";
+        for (let k = 1; k <= maxBin; k++) {
+          const act = actualCounts[k];
+          const exp = expectedCounts[k];
+          const actH = Math.round((act / maxBarVal) * 115);
+          const expH = Math.round((exp / maxBarVal) * 115);
+          chartHtml += `
+            <div class="chart-col" title="Step ${k}: Actual ${act}, Expected ${exp.toFixed(1)}">
+              <div class="bars-pair">
+                <div style="display:flex; flex-direction:column; align-items:center;">
+                  <span class="bar-val">${act}</span>
+                  <div class="bar-actual" style="height:${actH}px;"></div>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:center;">
+                  <span class="bar-val" style="color:#64748b;">${exp.toFixed(0)}</span>
+                  <div class="bar-expected" style="height:${expH}px;"></div>
+                </div>
+              </div>
+              <div class="step-lbl">${k}</div>
+            </div>
+          `;
+        }
+        scwChart.innerHTML = chartHtml;
+      }
+
+      modeVowelsBtn.addEventListener("click", () => {
+        scwMode = "vowels";
+        modeVowelsBtn.classList.add("active");
+        modeSpacesBtn.classList.remove("active");
+        renderSCW();
+      });
+
+      modeSpacesBtn.addEventListener("click", () => {
+        scwMode = "spaces";
+        modeSpacesBtn.classList.add("active");
+        modeVowelsBtn.classList.remove("active");
+        renderSCW();
+      });
+
+      toggleEditSeq.addEventListener("click", () => {
+        const hidden = customSeqWrap.classList.toggle("hidden");
+        toggleEditSeq.textContent = hidden ? "Test Your Own Text" : "Close Editor";
+      });
+
+      customSeqInput.addEventListener("input", () => {
+        currentText = customSeqInput.value;
+        renderSCW();
+      });
+
+      resetDefaultText.addEventListener("click", () => {
+        currentText = DEFAULT_PASSAGE;
+        customSeqInput.value = DEFAULT_PASSAGE;
+        renderSCW();
+      });
+
+      renderSCW();
+    })();
+  </script>
+</body>
+</html>
